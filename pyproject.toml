@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tw-quant-system"
+version = "0.1.0"
+description = "Unified pure-Python Taiwan stock quantitative trading, backtesting, and research system"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.3.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.34.0",
+    "pandas>=2.2.0",
+    "numpy>=2.0.0",
+    "google-genai>=2.0.0",
+    "discord.py>=2.4.0",
+    "httpx>=0.27.0",
+    "requests>=2.31.0",
+    "pydantic>=2.10.0",
+    "twstock>=1.3.1",
+    "lxml>=5.0.0",
+    "python-dotenv>=1.0.0",
+    "aiohttp>=3.10.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["core*", "plugins*", "web*", "bot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

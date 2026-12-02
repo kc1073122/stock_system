@@ -1,0 +1,9 @@
+# Optional override for users deploying live strategies to a Raspberry Pi or remote Linux host via SSH.
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.remote.yml up -d
+services:
+  quant-system:
+    environment:
+      - REMOTE_DEPLOY_ENABLED=true
+    volumes:
+      - ${HOME}/.ssh:/host-ssh:ro

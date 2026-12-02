@@ -1,0 +1,30 @@
+services:
+  quant-system:
+    image: kc1073122/quant-system:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tw-quant-system
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - TZ=Asia/Taipei
+      - REMOTE_DEPLOY_ENABLED=${REMOTE_DEPLOY_ENABLED:-false}
+      - DB_PATH=/app/data/trading.db
+      - RESEARCH_CACHE_DB_PATH=/app/data/research_cache.db
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+      - ./plugins:/app/plugins
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/api/health > /dev/null && curl -fsS http://127.0.0.1:3000/ > /dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
